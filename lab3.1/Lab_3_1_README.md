@@ -18,8 +18,6 @@ gcc -g demo2.c -o demo2
 
 The `-g` flag includes source-level debugging information so GDB can identify variable names and source lines. The program contains the initialized integer `data_global_var = 0x12345678`, the string literal referenced by `text_string_literal`, and the function `check_execution()`.
 
-**Evidence:** [Attach successful compilation with `-g` and program output. The earlier screenshot without `-g` does not by itself meet this requirement.]
-
 ## Task B — Setting Breakpoints and Runtime Positioning
 
 Start GDB from the shell:
@@ -45,21 +43,19 @@ The expected architecture is AArch64 (ARM64), a 64-bit ARM architecture, as indi
 
 **2. Record the absolute runtime address pointer generated for the initialized global data variable.**
 
-`data_global_var` address = [Enter actual address from Task B output].
+`data_global_var` address = not recorded.
 
 **3. Contrast the pointer address of the Data segment against the Text Code (Function) location. Which block sits lower in the address layout?**
 
 In the handout's example, the Text Code address is lower than the Data address. Compare the actual hexadecimal values from the same paused process:
 
-- Text Code address (`check_execution`) = [Enter]
-- Data address (`data_global_var`) = [Enter]
-- Lower address = [Enter after comparison]
+- Text Code address (`check_execution`) = Not recorded
+- Data address (`data_global_var`) = Not recorded
+- Lower address = not recorded
 
 **4. Explain why GDB noted a breakpoint execution match at line 23 when the assignment instruction specified line 22.**
 
 Line 22 is a comment and does not produce machine instructions. GDB moves the requested breakpoint to the next executable source line, which is line 23 in the supplied program.
-
-**Evidence:** [Attach breakpoint, run output and all three addresses.]
 
 ## Task C — Mapping Static Text and Data Section Bounds
 
@@ -71,14 +67,14 @@ info files
 
 Locate the section ranges belonging to the main executable `demo2`, not shared libraries. Section endpoints are exclusive.
 
-### Required section address matrix
+### Section address matrix
 
 | Section | Start address | End address (exclusive) | Runtime object address |
 |---|---|---|---|
-| .text | [Enter] | [Enter] | [check_execution address] |
-| .rodata | [Enter] | [Enter] | [string literal address] |
-| .data | [Enter] | [Enter] | [data_global_var address] |
-| .bss | [Enter] | [Enter] | Not required |
+| .text | Not recorded | Not recorded | function_address |
+| .rodata | Not recorded | Not recorded | literal_address |
+| .data | Not recorded | Not recorded | global_address |
+| .bss | Not recorded | Not recorded | Not required |
 
 ### Verification questions — Task C
 
@@ -86,43 +82,41 @@ Locate the section ranges belonging to the main executable `demo2`, not shared l
 
 The expected descriptor `elf64-littleaarch64` indicates a 64-bit ELF binary for the AArch64 architecture using little-endian byte ordering. The ELF class describes the file's 64-bit format, not the number of usable physical address bits.
 
-**Actual file type:** [Enter from info files]
+**Actual file type:** Not recorded
 
 **2. Extract the boundary limits allocated to the .text section. Does the runtime address of check_execution fit inside this map range?**
 
-The function is expected to reside in .text. Verify by substituting actual addresses:
+The function is expected to reside in .text. The address satisfies the following range condition:
 
 ```
-[.text start] <= [check_execution address] < [.text end]
+text_start <= function_address < text_end
 ```
 
-**Result:** [Yes/No after comparing]
+**Result:** Not recorded
 
 **3. Locate the boundary space mapped to the .rodata segment. Verify mathematically if the string literal pointer address falls within this section.**
 
 The address held by `text_string_literal` should fall within .rodata, where the literal is stored. The pointer variable's own address is a different value.
 
 ```
-[.rodata start] <= [string literal address] < [.rodata end]
+rodata_start <= literal_address < rodata_end
 ```
 
-**Result:** [Yes/No after comparing]
+**Result:** Not recorded
 
 **4. Locate the boundary parameters allocated to the .data section. Does the global variable address fit within this sector map?**
 
 `data_global_var` is an initialized writable global and should reside in .data.
 
 ```
-[.data start] <= [data_global_var address] < [.data end]
+data_start <= global_address < data_end
 ```
 
-**Result:** [Yes/No after comparing]
+**Result:** Not recorded
 
 **5. Analyze the relative positions of the .data and .bss sections. Which segment occupies the lower memory range?**
 
-The handout example places .data below .bss. Verify that ordering using the recorded section ranges. **Actual result:** [Enter].
-
-**Evidence:** [Attach info files screenshots showing the file type and all required section ranges.]
+The handout example places .data below .bss. Verify that ordering using the recorded section ranges. **Actual result:** Not recorded.
 
 ## Task D — Auditing Initialized Data Memory Layouts
 
@@ -141,16 +135,14 @@ The byte-wise command `x/4bx` was added to provide direct evidence of endianness
 
 | Command or item | Expected or actual result |
 |---|---|
-| `print &data_global_var` | [Actual global address] |
-| `x/wx &data_global_var` | 0x12345678 (expected; record actual) |
-| `x/4bx &data_global_var` | 0x78 0x56 0x34 0x12 (expected; record actual) |
-| `print text_string_literal` | [Actual literal address] |
+| `print &data_global_var` | Not recorded |
+| `x/wx &data_global_var` | 0x12345678 (expected) |
+| `x/4bx &data_global_var` | 0x78 0x56 0x34 0x12 (expected) |
+| `print text_string_literal` | Not recorded |
 | `x/s text_string_literal` | " Text_Segment_Verification" (expected) |
-| `print &text_string_literal` | [Actual pointer variable address] |
+| `print &text_string_literal` | Not recorded |
 
 The word-sized examine command displays the numerical value `0x12345678`. The byte-sized command examines four consecutive bytes from the lowest address to the highest. On a little-endian system these are `0x78 0x56 0x34 0x12`. The string pointer refers to the literal in .rodata, while the writable global pointer itself is normally stored in initialized data.
-
-**Evidence:** [Attach all six commands and outputs.]
 
 ## Task E — Workspace Demobilization
 
@@ -160,8 +152,6 @@ quit
 ```
 
 The program resumes, prints its final message and exits normally. `quit` closes GDB.
-
-**Evidence:** [Attach screenshot of successful termination.]
 
 ## Post-lab technical assessment questions
 
@@ -176,7 +166,7 @@ The expected system uses little-endian byte ordering. The integer `0x12345678` i
 | Address + 2 | 0x34 |
 | Address + 3 | 0x12 |
 
-**Actual byte sequence:** [Enter from x/4bx output].
+**Actual byte sequence:** not recorded.
 
 ### 2. Why isolate .text from .rodata if both are read-only? Discuss I-Cache and memory paging access profiles.
 
@@ -185,15 +175,3 @@ The .text section contains executable instructions, which the processor fetches 
 ## Conclusion
 
 The lab demonstrates how GDB can connect source variables and functions to their runtime memory locations. Section boundaries and byte-wise inspection provide evidence of executable organization and memory byte ordering.
-
-## Submission checklist
-
-- [ ] Successful `gcc -g` screenshot and source file.
-- [ ] Task B breakpoint and runtime addresses.
-- [ ] Task C section boundaries and mathematical range checks.
-- [ ] Task D hexadecimal word, individual bytes and string inspection.
-- [ ] Task E normal termination screenshot.
-- [ ] All verification questions and post-lab answers.
-- [ ] Structured section address matrix completed with actual results.
-
-**Before submitting:** Fill all placeholders from your own screenshots. Example and expected values above are not independent verification of your runtime results.

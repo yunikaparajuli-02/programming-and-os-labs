@@ -30,8 +30,6 @@ ps aux | grep task1
 
 **Flow diagram:** Start → Print starting message → Repeat sleep(1) 30 times → Print finishing message → Return 0 → End.
 
-**Evidence:** [Attach screenshot showing compilation, background execution and process monitoring.]
-
 ## Task 2 — Process Identity (PID and PPID)
 
 **Source file:** `task2_identity.c`
@@ -49,12 +47,10 @@ Run the last command immediately, in the same shell. Alternatively, use `./task2
 
 | Item | Actual result |
 |---|---|
-| PID | [Enter from screenshot] |
-| PPID | [Enter from screenshot] |
+| PID | Not recorded |
+| PPID | Not recorded |
 
 **Flow diagram:** Start → Get PID → Get PPID → Print both IDs → Sleep 20 seconds → Return 0 → End.
-
-**Evidence:** [Attach screenshot showing both IDs and ps verification.]
 
 ## Task 3 — Exit Codes and OS Feedback
 
@@ -77,8 +73,6 @@ Enter `5` and press Enter. Then immediately run `echo $?`. Run `./task3` again, 
 
 **Flow diagram:** Start → Read number → Is number > 0? → Yes: print Success, return 0; No: print Failure, return 1 → End.
 
-**Evidence:** [Attach screenshot showing both tests and exit codes.]
-
 ## Task 4 — Standard I/O Streams
 
 **Source file:** `task4_input.c`
@@ -94,8 +88,6 @@ Enter a short first name. The expected output is `Hello, <name>! Welcome to OS C
 **Finding:** `scanf()` reads from standard input (stdin), while `printf()` writes to standard output (stdout). The name is stored in a character array. The original program uses `%s` without a length limit, so a short single-word name is appropriate for the exercise.
 
 **Flow diagram:** Keyboard (stdin) → scanf() → Store name → printf() → Terminal (stdout) → Return 0.
-
-**Evidence:** [Attach screenshot showing the name entered and greeting.]
 
 ## Task 5 — Conditional Execution and Termination
 
@@ -118,19 +110,6 @@ Enter `1`, allow the five-second pause to finish, and run `echo $?`. Run `./task
 
 **Flow diagram:** Start → Display PID → Read choice → Is choice 1? → Yes: print Continuing, sleep 5 seconds, return 0; No: print Exiting, return 1 → End.
 
-**Evidence:** [Attach screenshot showing both executions and exit codes.]
-
 ## Conclusion
 
 The lab demonstrates how C programs interact with the Linux operating system. Background execution, PID and PPID, standard I/O and exit codes provide practical ways to monitor and control processes.
-
-## Submission checklist
-
-- [ ] All five named `.c` source files.
-- [ ] Screenshots of terminal verification for every task.
-- [ ] Theoretical concepts and flow diagrams (convert the flow sequences above into drawn flowcharts if required).
-- [ ] README.md and documentation pushed to the personal GitHub repository.
-
-**GitHub repository:** [Insert link]
-
-**Before submitting:** Replace evidence placeholders and PID values with your actual results. The findings describe the intended behavior; confirm them against your screenshots.
